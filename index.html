@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AVANTI MUSIC — Agence de conseil & de diffusion indépendante</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Segoe UI", Roboto, sans-serif;
+      color: #0f172a;
+      background: linear-gradient(-45deg, #dbeafe, #f0fdf4, #fff1f2, #fefce8);
+      background-size: 400% 400%;
+      animation: gradientMove 20s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px 20px;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 5vw, 40px);
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #475569;
+      font-size: 16px;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 14px;
+      max-width: 1000px;
+      margin: 40px auto;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+
+    .card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.08);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      aspect-ratio: 3/4;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(15,23,42,0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .label {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.85);
+      text-align: center;
+      padding: 6px 8px;
+      font-size: 14px;
+      color: #0f172a;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .lightbox.open { display: flex; }
+    .viewer { position: relative; text-align: center; }
+    .viewer img {
+      max-width: 90vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    .caption {
+      color: #f1f5f9;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 20px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      font-size: 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    @media (max-width:600px){
+      body{padding:12px;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AVANTI MUSIC</h1>
+    <p>Agence de conseil & de diffusion indépendante</p>
+  </header>
+
+  <main class="gallery" id="gallery">
+    <div class="card" data-full="images/aznavour.jpg" data-title="Aznavour">
+      <img src="images/aznavour.jpg" alt="Aznavour">
+      <div class="label">Aznavour</div>
+    </div>
+
+    <div class="card" data-full="images/Armelle.jpg" data-title="Armelle">
+      <img src="images/Armelle.jpg" alt="Armelle">
+      <div class="label">Armelle</div>
+    </div>
+
+    <div class="card" data-full="images/alan-Stivell.jpg" data-title="Alan Stivell">
+      <img src="images/alan-Stivell.jpg" alt="Alan Stivell">
+      <div class="label">Alan Stivell</div>
+    </div>
+
+    <div class="card" data-full="images/lembe-lokk.jpg" data-title="Lembe Lokk">
+      <img src="images/lembe-lokk.jpg" alt="Lembe Lokk">
+      <div class="label">Lembe Lokk</div>
+    </div>
+
+    <div class="card" data-full="images/craig-walker.jpg" data-title="Craig Walker">
+      <img src="images/craig-walker.jpg" alt="Craig Walker">
+      <div class="label">Craig Walker</div>
+    </div>
+
+    <div class="card" data-full="images/jb-guegan.jpg" data-title="Jb Guegan">
+      <img src="images/jb-guegan.jpg" alt="Jb Guegan">
+      <div class="label">Jb Guegan</div>
+    </div>
+
+    <div class="card" data-full="images/don-quichotte.jpg" data-title="Don Quichotte">
+      <img src="images/don-quichotte.jpg" alt="Don Quichotte">
+      <div class="label">Don Quichotte</div>
+    </div>
+
+    <div class="card" data-full="images/star-academy.jpg" data-title="Star Academy">
+      <img src="images/star-academy.jpg" alt="Star Academy">
+      <div class="label">Star Academy</div>
+    </div>
+
+    <div class="card" data-full="images/la-bestiole.jpg" data-title="La Bestiole">
+      <img src="images/la-bestiole.jpg" alt="La Bestiole">
+      <div class="label">La Bestiole</div>
+    </div>
+
+    <div class="card" data-full="images/barbara.jpg" data-title="Barbara">
+      <img src="images/barbara.jpg" alt="Barbara">
+      <div class="label">Barbara</div>
+    </div>
+
+    <div class="card" data-full="images/jeanphilip.jpg" data-title="Jeanphilip">
+      <img src="images/jeanphilip.jpg" alt="Jeanphilip">
+      <div class="label">Jeanphilip</div>
+    </div>
+
+    <div class="card" data-full="images/iva-nova.jpg" data-title="Iva Nova">
+      <img src="images/iva-nova.jpg" alt="Iva Nova">
+      <div class="label">Iva Nova</div>
+    </div>
+
+    <div class="card" data-full="images/la-solitude.jpg" data-title="La Solitude">
+      <img src="images/la-solitude.jpg" alt="La Solitude">
+      <div class="label">La Solitude</div>
+    </div>
+
+    <div class="card" data-full="images/la-leçon.jpg" data-title="La LeçOn">
+      <img src="images/la-leçon.jpg" alt="La LeçOn">
+      <div class="label">La LeçOn</div>
+    </div>
+
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <div class="viewer">
+      <button class="close" id="closeBtn">✕</button>
+      <img id="lightImg" src="" alt="">
+      <div class="caption" id="caption"></div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const lightbox = document.getElementById('lightbox');
+    const lightImg = document.getElementById('lightImg');
+    const caption = document.getElementById('caption');
+    const closeBtn = document.getElementById('closeBtn');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        lightImg.src = card.dataset.full;
+        caption.textContent = card.dataset.title;
+        lightbox.classList.add('open');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
